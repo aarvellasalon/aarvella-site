@@ -22,7 +22,7 @@
 	   shows a "not taking bookings yet" notice (see the "notice" step in
 	   assets/partials/booking-popup.html) with a WhatsApp contact link,
 	   instead of the service/stylist/OTP/confirm flow. */
-	const BOOKING_TEMPORARILY_DISABLED = true;
+	const BOOKING_TEMPORARILY_DISABLED = false;
 
 	const WHATSAPP_NUMBER = window.AARVELLA_CONFIG?.WHATSAPP_NUMBER || "919142351661";
 	const API_BASE = "https://os.aarvella.com/api/v1";

@@ -55,9 +55,9 @@ The site previously had **no image logo anywhere** — nav and footer both used 
 
 ---
 
-## 🚧 Bookings are intentionally disabled — read this first
+## ✅ Online bookings are live (re-enabled 2026-10-17)
 
-The salon is not open yet. `assets/js/booking.js` has `const BOOKING_TEMPORARILY_DISABLED = true;` near the top — while true, clicking any "Book Now" trigger anywhere on the site shows a "we're getting ready for you" notice with a WhatsApp contact link, instead of the real service/stylist/OTP/confirm flow. No CRM API calls happen at all in this state. The full flow (verified working end-to-end, see "Active work" below) is fully intact underneath and can be restored by flipping that one flag back to `false` — no other changes needed. **Do not flip it back without explicit confirmation that the salon is ready to take real bookings.**
+`assets/js/booking.js` now has `const BOOKING_TEMPORARILY_DISABLED = false;` — every "Book Now" trigger opens the real service/stylist/OTP/confirm flow against the live CRM API and creates real appointments. Re-enabled on the owner's explicit instruction; `booking.js` cache-busting version bumped to `20261017-1` on all static pages (the portal versions by file mtime). Setting the flag back to `true` restores the "we're getting ready for you" WhatsApp notice if bookings ever need pausing — bump the `?v=` again when doing so. Note: the CRM API's CORS only allows `https://aarvella.com` and `https://www.aarvella.com`, so the service menu fails to load on localhost (expected; it falls back to the WhatsApp message).
 
 ## Active work — resume here
 
@@ -144,7 +144,7 @@ Remaining items, none of which block turning bookings back on:
 2. CRM catalogue still has no Makeup or Bridal category/services — `makeup.html`/`bridal.html` booking buttons can't preselect anything meaningful until that data exists.
 3. Confirm whether the user wants another look at the UI after the two polish passes (spacing, chip styling, scrollbars, OTP boxes, service-row layout) — no further feedback received yet as of this writing.
 
-**Next session should**: do not re-enable `BOOKING_TEMPORARILY_DISABLED` without explicit confirmation the salon is ready for real bookings. Otherwise check whether the CRM-side cleanup and Makeup/Bridal catalogue gap have been addressed.
+**Next session should**: bookings are live (2026-10-17). Check whether the CRM-side cleanup and Makeup/Bridal catalogue gap have been addressed.
 
 ---
 
@@ -211,7 +211,7 @@ Shared systems status:
 | Navigation | Working, consistent across all top-level pages and blog articles. `hair.html` added to the mega-menu's Hair column (2026-07-07). |
 | Footer | Working, consistent across all top-level pages. Blog articles still use a bespoke hand-rolled footer instead of the shared partial (not yet fixed). Duplicate footer-loader script (`footer-loader.js`) removed 2026-07-07 — `includes.js` is now the sole loader. |
 | Buttons | Consistently shared everywhere, including the customer portal. |
-| Booking popup | Fully built and verified against production, but **intentionally disabled** (`BOOKING_TEMPORARILY_DISABLED = true` in `booking.js`) since the salon isn't open yet — see the banner at the top of this document. Now also wired into the customer portal (2026-07-28, was previously public-pages-only). |
+| Booking popup | Fully built and verified against production, and **live** since 2026-10-17 (`BOOKING_TEMPORARILY_DISABLED = false` in `booking.js`). Now also wired into the customer portal (2026-07-28, was previously public-pages-only). |
 | Page animations | Mostly page-specific scroll-reveal (`IntersectionObserver`), duplicated per page rather than shared — not yet consolidated. |
 | Customer authentication | Working, Auth0 Universal Login. See "Authentication" section below. |
 | Customer dashboard | Working, real DB-backed data. `dashboard.php`/`appointments.php` render through the shared `account/portal-layout.php` shell (fixed 2026-07-07). Appointment queries rewritten 2026-07-28 to match the live CRM-owned schema (see "Active work"); browser-tested and confirmed 2026-07-29. |
