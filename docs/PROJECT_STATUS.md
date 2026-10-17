@@ -10,6 +10,18 @@ Last manually reviewed: 2026-08-15.
 
 ---
 
+## Service prices now load live from the CRM, 2026-10-17
+
+The CRM is the single source of truth for service prices — edit them in the CRM, not in the HTML. `assets/js/service-prices.js` (loaded on `mens-hair`, `womens-hair`, `hair-coloring`, `hair-texture`, `hand-foot-spa`, `skin-care`, `beauty-essentials`) fetches `GET /branches/1/services` from the same public CRM API the booking popup uses, and rewrites every element carrying `data-service-id="<CRM id>"` (comma-separated ids for combined rows like "₹ 400 / 500"). Prices are cached in `sessionStorage` for 10 minutes, so a CRM edit appears on the site within ~10 minutes for an already-browsing visitor and immediately for new visits.
+
+- The price text in the HTML is the fallback for when the API is down or JS is off; it was synced to the CRM on 2026-10-17 (Root Touchup (Women) corrected from ₹1,800 to ₹1,500). It will drift as CRM prices change — harmless, but re-sync occasionally.
+- Formatting follows the fallback text: `.00` decimals and a trailing `+` ("from" price) are preserved, thousands are grouped `en-IN`.
+- **Not dynamic:** the 3 Threading rows on `beauty-essentials.html` — there are no Threading services in the CRM. Add them there, then add `data-service-id` to those rows.
+- Adding a new service to a page: add its row with the CRM service id in `data-service-id`. Unknown ids keep the fallback and log a console warning.
+- Locally the API is blocked by CORS (only `aarvella.com` / `www.aarvella.com` are allowed), so pages show the fallback prices on localhost.
+
+---
+
 ## Gift Cards page + CRM online purchase API, 2026-08-15
 
 **Status: built and locally verified, not yet live.** New `gift-cards.html` — hero (reusing the homepage's high-res salon-interior photo, `assets/images/mainpage/hero_img.webp`, with the same `bridal.html`-style glass-card treatment), a live-updating gift-card preview mockup, amount tiles (₹500/₹1,000/₹2,000/₹5,000 + custom ₹500–₹25,000), a "myself / someone special" recipient toggle with an optional gift message, phone-OTP verification, "how it works," an FAQ accordion, and a closing WhatsApp CTA — plus `assets/css/gift-cards.css` and `assets/js/gift-cards.js`. The footer's existing "Gift Cards" link (previously a dead `href="#"` in `assets/partials/footer.html`) is **still not wired up** — deliberately held back, see below.
