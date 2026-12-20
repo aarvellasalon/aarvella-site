@@ -642,7 +642,7 @@
         const daySelect = form?.querySelector('[name="preferred_day_of_week"]');
         const openMinutes = toMinutes(range.dataset.openTime || '10:00') ?? 600;
         const closeMinutes = toMinutes(range.dataset.closeTime || '20:00') ?? 1200;
-        const closedDay = Number(range.dataset.closedDay || 1);
+        const closedDay = range.dataset.closedDay ? Number(range.dataset.closedDay) : null;
         const pickerInstances = [];
 
         const dayIsClosed = () => Number(daySelect?.value || 0) === closedDay;
@@ -651,7 +651,7 @@
             if (range.nextElementSibling?.classList.contains('time-range-note')) return;
             const note = document.createElement('p');
             note.className = 'time-range-note';
-            note.innerHTML = '<i class="fa-regular fa-clock" aria-hidden="true"></i><span>Salon hours: Tuesday-Sunday, 10:00 AM-8:00 PM. Monday closed.</span>';
+            note.innerHTML = '<i class="fa-regular fa-clock" aria-hidden="true"></i><span>Open daily, 10:00 AM-8:00 PM.</span>';
             range.insertAdjacentElement('afterend', note);
         };
 
@@ -697,8 +697,8 @@
                 const span = note.querySelector('span');
                 if (span) {
                     span.textContent = dayIsClosed()
-                        ? 'Aarvella is closed on Monday. Choose Tuesday through Sunday.'
-                        : 'Salon hours: Tuesday-Sunday, 10:00 AM-8:00 PM. Monday closed.';
+                        ? 'Aarvella is closed on this day. Please choose another day.'
+                        : 'Open daily, 10:00 AM-8:00 PM.';
                 }
             }
         };

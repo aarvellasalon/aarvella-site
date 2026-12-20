@@ -1,152 +1,46 @@
+/* ==========================================================
+   Aarvella content pages: scroll reveal
+   File: assets/js/aarvella-pages.js
+
+   Used by about, blog, find-us and stylists. The menu and header live in
+   navigation.js, and button ripples in buttons.js.
+========================================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
-
-	/* =========================
-	   MOBILE NAVIGATION
-	========================= */
-	const hamburger = document.getElementById("hamburger");
-	const mobileNav = document.getElementById("mobileNav");
-	const overlay = document.getElementById("navOverlay");
-	const mobileBookBtn = document.getElementById("mobileBookBtn");
-
-	function openMenu() {
-		hamburger.classList.add("active");
-		mobileNav.classList.add("active");
-		overlay.classList.add("active");
-
-		document.body.classList.add("menu-open");
-		document.body.style.overflow = "hidden";
-	}
-
-	function closeMenu() {
-		hamburger.classList.remove("active");
-		mobileNav.classList.remove("active");
-		overlay.classList.remove("active");
-
-		document.body.classList.remove("menu-open");
-		document.body.style.overflow = "";
-	}
-
-	if (hamburger) {
-		hamburger.addEventListener("click", (e) => {
-			e.stopPropagation();
-
-			if (mobileNav.classList.contains("active")) {
-				closeMenu();
-			} else {
-				openMenu();
-			}
-		});
-	}
-
-	if (overlay) {
-		overlay.addEventListener("click", closeMenu);
-	}
-
-	document.querySelectorAll(".mobile-nav a").forEach((link) => {
-		link.addEventListener("click", closeMenu);
-	});
-
-	window.addEventListener("resize", () => {
-		if (window.innerWidth > 980) {
-			closeMenu();
-		}
-	});
-
-	/* =========================
-	   REVEAL ANIMATIONS
-	========================= */
-
-	const revealElements = document.querySelectorAll(
+	const elements = document.querySelectorAll(
 		".glass-card, .image-split, .team-grid, .blog-grid, .location-wrap, .contact-grid"
 	);
 
-	const revealObserver = new IntersectionObserver(
+	/* Once shown, drop the reveal styles so they don't override card hover effects. */
+	const finish = (event) => {
+		const element = event.currentTarget;
+		if (event.target !== element || event.propertyName !== "transform") return;
+		/* Hiding the element at load also ends in a transition; ignore that one. */
+		if (!element.classList.contains("visible")) return;
+
+		element.removeEventListener("transitionend", finish);
+		element.classList.remove("reveal", "visible");
+		element.style.transitionDelay = "";
+	};
+
+	/* Triggers on position, not on a share of the element's height: a tall
+	   grid on a small phone may never have 15% of itself on screen. */
+	const observer = new IntersectionObserver(
 		(entries) => {
 			entries.forEach((entry) => {
-				if (entry.isIntersecting) {
-					entry.target.classList.add("visible");
-				}
+				if (!entry.isIntersecting) return;
+
+				entry.target.classList.add("visible");
+				observer.unobserve(entry.target);
 			});
 		},
-		{
-			threshold: 0.15
-		}
+		{ rootMargin: "0px 0px -8% 0px" }
 	);
 
-	revealElements.forEach((el, i) => {
-		el.classList.add("reveal");
-		el.style.transitionDelay = `${Math.min(i * 60, 300)}ms`;
-
-		revealObserver.observe(el);
+	elements.forEach((element, index) => {
+		element.classList.add("reveal");
+		element.style.transitionDelay = `${Math.min(index * 60, 300)}ms`;
+		element.addEventListener("transitionend", finish);
+		observer.observe(element);
 	});
-
-	/* =========================
-	   CARD MOUSE GLOW
-	========================= */
-
-	document
-		.querySelectorAll(".blog-card, .stylist-card, .glass-card")
-		.forEach((card) => {
-			card.addEventListener("mousemove", (e) => {
-				const rect = card.getBoundingClientRect();
-				card.style.setProperty(
-					"--mx",
-					`${e.clientX - rect.left}px`
-				);
-				card.style.setProperty(
-					"--my",
-					`${e.clientY - rect.top}px`
-				);
-			});
-		});
-
-	/* =========================
-	   RIPPLE EFFECT
-	========================= */
-
-	function spawnRipple(button, e) {
-		const container = button.querySelector(".btn-ripple-container");
-		if (!container) return;
-		const ripple = document.createElement("span");
-		ripple.classList.add("btn-ripple");
-		const rect = button.getBoundingClientRect();
-		ripple.style.setProperty(
-			"--ripple-x",
-			`${e.clientX - rect.left}px`
-		);
-		ripple.style.setProperty(
-			"--ripple-y",
-			`${e.clientY - rect.top}px`
-		);
-		container.appendChild(ripple);
-		setTimeout(() => {
-			ripple.remove();
-		}, 700);
-	}
-	/* =========================
-	   SMART HEADER VISIBILITY
-	========================= */
-
-	const header = document.querySelector(".site-header");
-
-	let lastScroll = 0;
-
-	window.addEventListener("scroll", () => {
-
-		const currentScroll = window.pageYOffset;
-
-		if (currentScroll <= 80) {
-			header.classList.remove("nav-hidden");
-			header.classList.add("nav-visible");
-			return;
-		}
-
-		if (currentScroll > lastScroll) {
-			header.classList.add("nav-hidden");
-		} else {
-			header.classList.remove("nav-hidden");
-			header.classList.add("nav-visible");
-		}
-
-		lastScroll = currentScroll;
-	});
+});

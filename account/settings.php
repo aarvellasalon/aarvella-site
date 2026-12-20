@@ -490,8 +490,7 @@ portalRenderShellStart([
                                 <option
                                     value="<?= $day ?>"
                                     <?= (int) ($preferences['preferred_day_of_week'] ?? 0) === $day ? ' selected' : '' ?>
-                                    <?= $day === 1 ? ' disabled' : '' ?>
-                                ><?= portalE($day === 1 ? 'Monday · Closed' : $label) ?></option>
+                                ><?= portalE($label) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>
@@ -503,7 +502,6 @@ portalRenderShellStart([
                             data-salon-time-range
                             data-open-time="10:00"
                             data-close-time="20:00"
-                            data-closed-day="1"
                         >
                             <label>
                                 <span class="sr-only">From</span>

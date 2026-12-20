@@ -190,7 +190,7 @@ function portalValidateTime(?string $value): ?string
 
 /**
  * Validate a preferred salon visit window against Aarvella's published
- * customer hours: Tuesday-Sunday, 10:00 AM-8:00 PM; Monday closed.
+ * customer hours: open daily, 10:00 AM-8:00 PM.
  *
  * Values are stored in MySQL TIME format while the UI presents a 12-hour
  * wheel selector. Both endpoints must be supplied together and use the
@@ -205,12 +205,6 @@ function portalValidateSalonPreferenceWindow(
 ): array {
     if ($dayOfWeek !== null && ($dayOfWeek < 1 || $dayOfWeek > 7)) {
         throw new InvalidArgumentException('Select a valid preferred day.');
-    }
-
-    if ($dayOfWeek === 1) {
-        throw new InvalidArgumentException(
-            'Aarvella is closed on Mondays. Choose Tuesday through Sunday.'
-        );
     }
 
     $from = portalValidateTime($fromValue);

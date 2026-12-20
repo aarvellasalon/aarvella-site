@@ -13,7 +13,7 @@
 
   <title>Hair Salon in Dehradun | Haircut, Colour & Hair Care | Aarvella</title>
   <meta name="description" content="Discover personalised haircuts, hair colour, balayage, texture services, hair spa, repair treatments and styling at Aarvella Unisex Salon in Dehradun.">
-  <meta name="keywords" content="hair salon Dehradun, haircut Dehradun, hair colour Dehradun, balayage Dehradun, hair spa Dehradun, hair smoothening Dehradun, unisex salon Dehradun, Aarvella Salon">
+  <meta name="keywords" content="hair salon Dehradun, haircut Dehradun, hair colour Dehradun, balayage Dehradun, hair spa Dehradun, hair smoothening Dehradun, unisex salon Dehradun, Aarvella Unisex Salon">
   <meta name="author" content="Aarvella Unisex Salon">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#070706">
@@ -32,6 +32,7 @@
   <meta name="twitter:title" content="Hair Services in Dehradun | Aarvella">
   <meta name="twitter:description" content="Explore cuts, colour, texture, care and styling at Aarvella Unisex Salon.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&amp;fit=crop&amp;w=1600&amp;q=88">
+  <meta name="twitter:image:alt" content="Professional hair styling at Aarvella Unisex Salon in Dehradun">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,18 +55,39 @@
         "url": "https://aarvella.com/hair.html",
         "name": "Hair Salon in Dehradun | Haircut, Colour & Hair Care | Aarvella",
         "description": "Personalised haircuts, hair colour, texture services, hair treatments and styling at Aarvella Unisex Salon in Dehradun.",
-        "isPartOf": { "@id": "https://aarvella.com/#website" },
-        "about": { "@id": "https://aarvella.com/#salon" },
-        "breadcrumb": { "@id": "https://aarvella.com/hair.html#breadcrumb" },
+        "isPartOf": {
+          "@id": "https://aarvella.com/#website"
+        },
+        "about": {
+          "@id": "https://aarvella.com/#salon"
+        },
+        "breadcrumb": {
+          "@id": "https://aarvella.com/hair.html#breadcrumb"
+        },
         "inLanguage": "en-IN"
       },
       {
         "@type": "BreadcrumbList",
         "@id": "https://aarvella.com/hair.html#breadcrumb",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aarvella.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://aarvella.com/services.html" },
-          { "@type": "ListItem", "position": 3, "name": "Hair Services", "item": "https://aarvella.com/hair.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aarvella.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://aarvella.com/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Hair Services",
+            "item": "https://aarvella.com/hair.html"
+          }
         ]
       },
       {
@@ -73,12 +95,16 @@
         "@id": "https://aarvella.com/#salon",
         "name": "Aarvella Unisex Salon",
         "url": "https://aarvella.com/",
-        "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=88",
-        "description": "A premium unisex salon offering hair, beauty, skin and makeup services in Dehradun.",
+        "image": "https://aarvella.com/assets/images/blog/aarvella_blog_page_main_hero01.jpg",
+        "logo": "https://aarvella.com/assets/images/aarvella-logo.png",
+        "description": "A premium unisex salon offering hair, beauty, skin, spa, bridal and makeup services in Dehradun.",
+        "telephone": "+919142351661",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "43, Karanpur Road",
           "addressLocality": "Dehradun",
           "addressRegion": "Uttarakhand",
+          "postalCode": "248001",
           "addressCountry": "IN"
         },
         "geo": {
@@ -86,7 +112,33 @@
           "latitude": 30.327639065031676,
           "longitude": 78.05604115506522
         },
-        "areaServed": "Dehradun"
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        ],
+        "areaServed": {
+          "@type": "City",
+          "name": "Dehradun"
+        },
+        "sameAs": [
+          "https://www.instagram.com/aarvella.salon/",
+          "https://facebook.com/Aarvella",
+          "https://in.pinterest.com/AarvellaSalon",
+          "https://youtube.com/@AarvellaSalon",
+          "https://x.com/AarvellaSalon"
+        ]
       },
       {
         "@type": "Service",
@@ -100,8 +152,13 @@
           "Hair Spa and Repair Treatments",
           "Occasion Hair Styling"
         ],
-        "provider": { "@id": "https://aarvella.com/#salon" },
-        "areaServed": { "@type": "City", "name": "Dehradun" }
+        "provider": {
+          "@id": "https://aarvella.com/#salon"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Dehradun"
+        }
       },
       {
         "@type": "FAQPage",
@@ -109,17 +166,26 @@
           {
             "@type": "Question",
             "name": "Do I need a consultation before a hair colour or texture service?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Aarvella recommends a consultation so the stylist can assess your hair history, condition, desired result and maintenance preferences before confirming the service plan." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Aarvella recommends a consultation so the stylist can assess your hair history, condition, desired result and maintenance preferences before confirming the service plan."
+            }
           },
           {
             "@type": "Question",
             "name": "Can Aarvella help me choose a haircut for my face shape and lifestyle?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Haircuts begin with a discussion about face shape, texture, density, styling habits and the amount of daily maintenance you prefer." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Haircuts begin with a discussion about face shape, texture, density, styling habits and the amount of daily maintenance you prefer."
+            }
           },
           {
             "@type": "Question",
             "name": "Does Aarvella offer hair services for both women and men?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Aarvella is a unisex salon offering dedicated haircuts, grooming, colour, texture, care and styling services for women and men." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Aarvella is a unisex salon offering dedicated haircuts, grooming, colour, texture, care and styling services for women and men."
+            }
           }
         ]
       }

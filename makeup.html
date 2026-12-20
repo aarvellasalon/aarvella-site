@@ -32,6 +32,7 @@
   <meta name="twitter:title" content="Makeup Artist in Dehradun | Aarvella">
   <meta name="twitter:description" content="Explore engagement, occasion, groom and portfolio makeup at Aarvella.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&amp;fit=crop&amp;w=1600&amp;q=88">
+  <meta name="twitter:image:alt" content="Professional occasion makeup by Aarvella Unisex Salon in Dehradun">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,18 +55,39 @@
         "url": "https://aarvella.com/makeup.html",
         "name": "Makeup Artist in Dehradun | Engagement, Occasion & Groom Makeup | Aarvella",
         "description": "Engagement makeup, family and friends occasion makeup, groom makeup and portfolio makeup at Aarvella Unisex Salon in Dehradun.",
-        "isPartOf": { "@id": "https://aarvella.com/#website" },
-        "about": { "@id": "https://aarvella.com/#salon" },
-        "breadcrumb": { "@id": "https://aarvella.com/makeup.html#breadcrumb" },
+        "isPartOf": {
+          "@id": "https://aarvella.com/#website"
+        },
+        "about": {
+          "@id": "https://aarvella.com/#salon"
+        },
+        "breadcrumb": {
+          "@id": "https://aarvella.com/makeup.html#breadcrumb"
+        },
         "inLanguage": "en-IN"
       },
       {
         "@type": "BreadcrumbList",
         "@id": "https://aarvella.com/makeup.html#breadcrumb",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aarvella.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://aarvella.com/services.html" },
-          { "@type": "ListItem", "position": 3, "name": "Makeup Services", "item": "https://aarvella.com/makeup.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aarvella.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://aarvella.com/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Makeup Services",
+            "item": "https://aarvella.com/makeup.html"
+          }
         ]
       },
       {
@@ -73,12 +95,16 @@
         "@id": "https://aarvella.com/#salon",
         "name": "Aarvella Unisex Salon",
         "url": "https://aarvella.com/",
-        "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1600&q=88",
-        "description": "A premium unisex salon offering hair, beauty, skin and makeup services in Dehradun.",
+        "image": "https://aarvella.com/assets/images/blog/aarvella_blog_page_main_hero01.jpg",
+        "logo": "https://aarvella.com/assets/images/aarvella-logo.png",
+        "description": "A premium unisex salon offering hair, beauty, skin, spa, bridal and makeup services in Dehradun.",
+        "telephone": "+919142351661",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "43, Karanpur Road",
           "addressLocality": "Dehradun",
           "addressRegion": "Uttarakhand",
+          "postalCode": "248001",
           "addressCountry": "IN"
         },
         "geo": {
@@ -86,7 +112,33 @@
           "latitude": 30.327639065031676,
           "longitude": 78.05604115506522
         },
-        "areaServed": "Dehradun"
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        ],
+        "areaServed": {
+          "@type": "City",
+          "name": "Dehradun"
+        },
+        "sameAs": [
+          "https://www.instagram.com/aarvella.salon/",
+          "https://facebook.com/Aarvella",
+          "https://in.pinterest.com/AarvellaSalon",
+          "https://youtube.com/@AarvellaSalon",
+          "https://x.com/AarvellaSalon"
+        ]
       },
       {
         "@type": "Service",
@@ -98,8 +150,13 @@
           "Groom Makeup",
           "Portfolio Makeup"
         ],
-        "provider": { "@id": "https://aarvella.com/#salon" },
-        "areaServed": { "@type": "City", "name": "Dehradun" }
+        "provider": {
+          "@id": "https://aarvella.com/#salon"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Dehradun"
+        }
       },
       {
         "@type": "FAQPage",
@@ -107,22 +164,34 @@
           {
             "@type": "Question",
             "name": "How should I prepare for my makeup appointment?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Arrive with a clean face unless instructed otherwise, share your outfit and reference images in advance, and tell the artist about skin sensitivities or concerns." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Arrive with a clean face unless instructed otherwise, share your outfit and reference images in advance, and tell the artist about skin sensitivities or concerns."
+            }
           },
           {
             "@type": "Question",
             "name": "Does Aarvella offer makeup for family members and wedding guests?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Aarvella offers polished occasion makeup for family members, friends, bridesmaids and wedding guests, adapted to the event, outfit and preferred intensity." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Aarvella offers polished occasion makeup for family members, friends, bridesmaids and wedding guests, adapted to the event, outfit and preferred intensity."
+            }
           },
           {
             "@type": "Question",
             "name": "What is portfolio makeup?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Portfolio makeup is created for professional photographs, model portfolios, personal branding, editorial concepts and content shoots, with attention to lighting and camera detail." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Portfolio makeup is created for professional photographs, model portfolios, personal branding, editorial concepts and content shoots, with attention to lighting and camera detail."
+            }
           },
           {
             "@type": "Question",
             "name": "Is groom makeup natural-looking?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Groom makeup focuses on subtle skin correction, shine control, grooming and a fresh camera-ready finish without appearing heavy." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Groom makeup focuses on subtle skin correction, shine control, grooming and a fresh camera-ready finish without appearing heavy."
+            }
           }
         ]
       }

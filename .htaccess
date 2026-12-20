@@ -8,3 +8,14 @@
 Redirect 301 /beauty.html /beauty-essentials.html
 Redirect 301 /spa.html /hand-foot-spa.html
 Redirect 301 /skin.html /skin-care.html
+
+# Canonical host: send www.aarvella.com to aarvella.com so search engines
+# index one copy of the site. Limited to GET/HEAD so form, API and webhook
+# POSTs are never turned into GETs; .well-known stays reachable for SSL renewal.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.aarvella\.com$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://aarvella.com%{REQUEST_URI} [R=301,L]
+</IfModule>

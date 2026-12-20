@@ -10,6 +10,7 @@ nc_assets/
 # Sensitive backend config
 api/config/db.php
 api/config/config.php
+api/config/mail.php
 api/.env
 
 # Logs
