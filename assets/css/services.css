@@ -1332,6 +1332,10 @@ section {
 			gap: clamp(18px, 2vw, 28px);
 		}
 
+		.beauty-focus-grid--two {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.beauty-focus-card {
 			position: relative;
 			isolation: isolate;
