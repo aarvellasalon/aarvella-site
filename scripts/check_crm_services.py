@@ -2,6 +2,9 @@
 
 Usage (from the repository root):  python scripts/check_crm_services.py
 
+Checks the service pages, and the list built into price-menu.html (that page
+also updates itself from the CRM for visitors).
+
 Read-only. Uses the same public CRM API as assets/js/service-prices.js, so it
 sees services that are active and bookable online. Exits with 1 if anything
 differs. Names are not compared: the pages use short labels ("Half Arms"
@@ -32,6 +35,7 @@ if not crm:
 
 problems = []
 listed = {}
+menu_ids = {}
 display_names = {}
 
 for page in sorted(ROOT.glob("*.html")):
@@ -40,12 +44,17 @@ for page in sorted(ROOT.glob("*.html")):
 
     text = page.read_text(encoding="utf-8")
 
-    for ids, label in re.findall(r'data-service-id="([^"]+)"[^>]*>([^<]*)<', text):
+    menu = page.name == "price-menu.html"
+    pattern = r'data-service-id="([^"]+)"[^>]*>([^<]*)<'
+    if menu:
+        pattern = r'data-service-id="([^"]+)"><span>[^<]*</span><span>([^<]*)<'
+
+    for ids, label in re.findall(pattern, text):
         service_ids = [int(value) for value in ids.split(",")]
         prices = [float(p.replace(",", "")) for p in re.findall(r"\d[\d,]*(?:\.\d+)?", label)]
 
         for index, service_id in enumerate(service_ids):
-            listed.setdefault(service_id, []).append(page.name)
+            (menu_ids if menu else listed).setdefault(service_id, []).append(page.name)
 
             if service_id not in crm:
                 problems.append(f"{page.name}: service {service_id} ({label.strip()}) is not in the CRM")
@@ -66,12 +75,15 @@ for service_id, service in crm.items():
     elif len(listed[service_id]) > 1:
         problems.append(f"Listed more than once: {service['name']} ({', '.join(listed[service_id])})")
 
+    if service_id not in menu_ids:
+        problems.append(f"Missing from the built-in list in price-menu.html: {service['name']}, id {service_id}")
+
     display_names.setdefault(service["display_name"] or service["name"], []).append(service["name"])
 
 for display_name, names in display_names.items():
     if len(names) > 1:
         problems.append(f'In the CRM, {" and ".join(names)} share the display name "{display_name}"')
 
-print(f"CRM: {len(crm)} services. Website: {len(listed)} services.")
+print(f"CRM: {len(crm)} services. Service pages: {len(listed)}. Price menu: {len(menu_ids)}.")
 print("\n".join(f"- {problem}" for problem in problems) or "Everything matches.")
 sys.exit(1 if problems else 0)

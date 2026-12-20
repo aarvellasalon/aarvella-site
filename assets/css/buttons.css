@@ -320,10 +320,11 @@
 /* ==========================================================
    FLOATING ACTION ROW
    Wraps the WhatsApp glass badge and the AI Stylist button
-   (#ai-chat-button, positioned in assets/css/ai-chat.css) side
-   by side in the bottom-right corner. #ai-chat-button is a
-   normal flex child here rather than independently fixed —
-   this wrapper owns the fixed positioning for both.
+   (#ai-chat-button, styled in assets/css/ai-chat.css) in the
+   bottom-right corner. WhatsApp sits in the corner by default.
+   When ai-chat.js reveals the AI Stylist button it adds
+   .is-ai-visible here and sets --ai-button-width, and WhatsApp
+   slides left to make room.
 ========================================================== */
 .av-floating-actions {
   position: fixed;
@@ -332,7 +333,20 @@
   z-index: 9990;
   display: flex;
   align-items: center;
-  gap: 10px;
+  --floating-gap: 10px;
+}
+
+.av-floating-actions #ai-chat-root {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.av-floating-actions.is-ai-visible .av-glass-fab {
+  right: calc(var(--ai-button-width, 0px) + var(--floating-gap));
 }
 
 /*
@@ -352,7 +366,7 @@ body.ai-chat-open .av-glass-fab {
   .av-floating-actions {
     right: calc(10px + env(safe-area-inset-right, 0px));
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    gap: 8px;
+    --floating-gap: 8px;
   }
 }
 
@@ -360,6 +374,7 @@ body.ai-chat-open .av-glass-fab {
    tint, rather than the site's opaque gold-gradient button system. */
 .av-glass-fab {
   position: relative;
+  right: 0;
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
@@ -385,6 +400,7 @@ body.ai-chat-open .av-glass-fab {
     0 3px 10px rgba(0,0,0,0.22);
 
   transition:
+    right 0.45s cubic-bezier(0.22,1,0.36,1),
     transform 0.32s cubic-bezier(0.22,1,0.36,1),
     box-shadow 0.32s ease,
     border-color 0.32s ease;

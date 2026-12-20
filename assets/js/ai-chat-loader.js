@@ -5,7 +5,7 @@
     "/assets/partials/ai-chat.html?v=20260621-1";
 
   const CHAT_SCRIPT_URL =
-    "/assets/js/ai-chat.js?v=20260621-3";
+    "/assets/js/ai-chat.js?v=20261220-1";
 
   let loadingPromise = null;
 

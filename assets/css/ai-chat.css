@@ -14,11 +14,14 @@
 ========================================================== */
 #ai-chat-button {
   /*
-   * Positioned by its parent, .av-floating-actions (buttons.css) — a
-   * fixed flex row shared with the WhatsApp glass badge, rather than
-   * this button independently self-positioning.
+   * Positioned by .av-floating-actions (buttons.css), which it shares
+   * with the WhatsApp glass badge. Hidden until ai-chat.js adds
+   * .is-ai-visible to that wrapper.
    */
   flex: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 
   display: flex;
   align-items: center;
@@ -45,7 +48,21 @@
     transform 0.2s ease,
     background 0.2s ease,
     border-color 0.2s ease,
-    opacity 0.2s ease;
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+/* Fades in just after the WhatsApp badge starts moving out of the way. */
+.av-floating-actions.is-ai-visible #ai-chat-button {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.3s ease 0.15s,
+    visibility 0s;
 }
 
 #ai-chat-button svg {
@@ -437,6 +454,7 @@ body.ai-chat-open #ai-chat-button {
 
 @media (prefers-reduced-motion: reduce) {
   #ai-chat-button,
+  .av-floating-actions.is-ai-visible #ai-chat-button,
   #ai-chat-widget {
     transition: none;
   }

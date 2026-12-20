@@ -1579,3 +1579,9 @@ section {
 				transform: translateY(-3px);
 			}
 		}
+
+.signature-list p a {
+	color: var(--gold-2);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}

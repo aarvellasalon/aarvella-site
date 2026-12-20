@@ -258,6 +258,8 @@ body.av-menu-open { overflow: hidden !important; }
 
 
 
+.av-text-link + .av-text-link { margin-top: 18px; }
+
 .av-text-link svg {
   width: 18px;
   fill: none;

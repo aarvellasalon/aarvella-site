@@ -342,25 +342,25 @@ chatForm?.addEventListener(
 );
 
 /*
- * Show the floating AI button after the user has scrolled
- * down the page. Hide it while the chat window is open.
+ * Show the floating AI button after the user has scrolled down the
+ * page, and move the WhatsApp badge aside for it (see "Floating action
+ * row" in buttons.css). While the chat is open, body.ai-chat-open hides
+ * both.
  */
 function updateAiButtonVisibility() {
-  if (!chatButton) return;
+  const actions = chatButton?.closest(".av-floating-actions");
 
-  const chatIsOpen =
-    chatWidget &&
-    !chatWidget.hidden;
+  if (!actions) return;
 
-  const shouldShow =
-    window.scrollY > 500 &&
-    !chatIsOpen;
+  actions.style.setProperty(
+    "--ai-button-width",
+    `${chatButton.offsetWidth}px`
+  );
 
-  chatButton.style.opacity =
-    shouldShow ? "1" : "0";
-
-  chatButton.style.pointerEvents =
-    shouldShow ? "auto" : "none";
+  actions.classList.toggle(
+    "is-ai-visible",
+    window.scrollY > 500
+  );
 }
 
 window.addEventListener(
@@ -370,5 +370,7 @@ window.addEventListener(
     passive: true
   }
 );
+
+window.addEventListener("resize", updateAiButtonVisibility);
 
 updateAiButtonVisibility();
