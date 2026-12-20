@@ -216,6 +216,9 @@
 			.lux-card ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
 			.lux-card li::before { content: "✦"; color: var(--gold); margin-right: 10px; }
 
+			.lux-card .bridal-price { margin-bottom: 14px; color: var(--gold); font-size: clamp(1.7rem, 2.4vw, 2.3rem); font-weight: 700; line-height: 1.2; }
+			.bridal-price-note { margin: 20px 0 clamp(72px, 8vw, 120px); color: var(--muted); text-align: center; }
+
 			.split-row { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 6vw, 80px); align-items: center; margin-bottom: clamp(72px, 8vw, 120px); }
 			.split-row.reverse { grid-template-columns: 0.9fr 1.1fr; }
 			.split-row.reverse .split-media { order: 2; }
@@ -404,7 +407,7 @@
 					<h1>Bridal beauty, <span>made unforgettable.</span></h1>
 					<p>From soft-glam rituals to complete wedding-day styling, Aarvella creates calm, camera-ready bridal looks with luxury skin prep, hair, draping and final finishing.</p>
 					<div class="hero-actions">
-						<button class="btn-gold js-book" data-book="Bridal Consultation" type="button"><span class="btn-text">Book Consultation</span><div class="btn-ripple-container"></div></button>
+						<button class="btn-gold js-book" data-book="Bridal" type="button"><span class="btn-text">Book Consultation</span><div class="btn-ripple-container"></div></button>
 						<a href="#packages" class="btn-outline"><span class="btn-text">Explore Packages</span></a>
 					</div>
 					<div class="hero-proof" aria-label="Aarvella bridal highlights">
@@ -422,6 +425,25 @@
 					<p>Each package is designed as a complete experience: consultation, skin prep, makeup direction, hair styling, draping support and final touch-ups.</p>
 				</div>
 
+				<div class="lux-grid bridal-prices reveal" id="bridal-prices">
+					<article class="lux-card pad">
+						<h3>Bridal Makeup</h3>
+						<p class="bridal-price" data-service-id="93">₹ 15,000</p>
+						<p>Our classic bridal look, planned around your outfit, jewellery and ceremony.</p>
+					</article>
+					<article class="lux-card pad">
+						<h3>HD Bridal Makeup</h3>
+						<p class="bridal-price" data-service-id="94">₹ 20,000</p>
+						<p>A refined, skin-like finish suited to high-definition photos and video.</p>
+					</article>
+					<article class="lux-card pad">
+						<h3>Airbrush Bridal Makeup</h3>
+						<p class="bridal-price" data-service-id="95">₹ 25,000</p>
+						<p>Makeup applied as a fine mist for a light, even finish.</p>
+					</article>
+				</div>
+				<p class="bridal-price-note reveal">Prices include taxes. We confirm what your look includes at your consultation.</p>
+
 				<div class="split-row reveal">
 					<div class="split-media"><img src="assets/images/bridal/bridal_image_landscape001.webp" alt="Luxury bridal makeup preparation"></div>
 					<div class="split-copy">
@@ -429,7 +451,7 @@
 						<h2>Modern bridal glow, sculpted softly.</h2>
 						<p>For the bride who wants elegance without heaviness. Skin-led makeup, refined eyes, polished hair and a finish that photographs beautifully through long ceremonies.</p>
 						<div class="pill-list"><span>HD Makeup</span><span>Hair Styling</span><span>Draping</span><span>Touch-up Guidance</span></div>
-						<button class="btn-gold js-book" data-book="Bridal Consultation" type="button"><span class="btn-text">Enquire Now</span><div class="btn-ripple-container"></div></button>
+						<button class="btn-gold js-book" data-book="Bridal" type="button"><span class="btn-text">Enquire Now</span><div class="btn-ripple-container"></div></button>
 					</div>
 				</div>
 
@@ -440,7 +462,7 @@
 						<h2>One beauty language across every event.</h2>
 						<p>Engagement, haldi, cocktail, wedding and reception looks mapped together so every appearance feels distinct, premium and unmistakably Aarvella.</p>
 						<div class="pill-list"><span>Look Planning</span><span>Multi-event Styling</span><span>Premium Products</span><span>Family Add-ons</span></div>
-						<button class="btn-outline js-book" data-book="Bridal Consultation" type="button"><span class="btn-text">Plan My Looks</span></button>
+						<button class="btn-outline js-book" data-book="Bridal" type="button"><span class="btn-text">Plan My Looks</span></button>
 					</div>
 				</div>
 
@@ -451,7 +473,7 @@
 						<h2>The finishing details that make the bride feel complete.</h2>
 						<p>We refine the last five percent that shows up in every photograph: jewellery placement, dupatta flow, hair framing, skin luminosity and the final camera check before you step out.</p>
 						<div class="pill-list"><span>Jewellery Setting</span><span>Dupatta Finish</span><span>Camera Check</span><span>Calm Bridal Support</span></div>
-						<button class="btn-gold js-book" data-book="Bridal Consultation" type="button"><span class="btn-text">Book Final Look Trial</span><div class="btn-ripple-container"></div></button>
+						<button class="btn-gold js-book" data-book="Bridal" type="button"><span class="btn-text">Book Final Look Trial</span><div class="btn-ripple-container"></div></button>
 					</div>
 				</div>
 			</section>
@@ -459,7 +481,7 @@
 			<section class="cta-band reveal">
 				<div class="cta-inner">
 					<div><p class="eyebrow">Private consultation</p><h2>Let’s design your bridal look before the wedding pressure begins.</h2><p>Bring your outfit references, jewellery, mood board and event schedule. We’ll map the beauty direction clearly.</p></div>
-					<button class="btn-gold js-book" data-book="Bridal Consultation" type="button"><span class="btn-text">Start Booking</span><div class="btn-ripple-container"></div></button>
+					<button class="btn-gold js-book" data-book="Bridal" type="button"><span class="btn-text">Start Booking</span><div class="btn-ripple-container"></div></button>
 				</div>
 			</section>
 		</main>
@@ -502,7 +524,8 @@
 		<script src="assets/js/navigation.js?v=20261220-1" defer></script>
 		<script src="assets/js/ai-chat-loader.js?v=20261220-1" defer></script>
 		<script src="assets/js/site-config.js?v=20260730-1"></script>
-		<script src="assets/js/booking.js?v=20261017-1" defer></script>
+		<script src="assets/js/booking.js?v=20261220-1" defer></script>
+		<script src="assets/js/service-prices.js?v=20261017-1" defer></script>
 		<script src="assets/js/includes.js" defer></script>
 		<script src="assets/js/newsletter.js?v=20260618-1" defer></script>
 	</body>

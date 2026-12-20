@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/buttons.css?v=20261220-1">
   <link rel="stylesheet" href="/assets/css/navigation.css?v=20261220-1">
-  <link rel="stylesheet" href="/assets/css/service-showcase.css?v=20260703-1">
+  <link rel="stylesheet" href="/assets/css/service-showcase.css?v=20261220-1">
   <link rel="stylesheet" href="/assets/css/booking.css?v=20260620-6">
   <link rel="stylesheet" href="/assets/css/ai-chat.css?v=20261220-1">
   <link rel="stylesheet" href="/assets/css/footer.css?v=20260620-4">
@@ -213,7 +213,7 @@
         <p class="showcase-hero__lead">Personalised makeup for engagements, celebrations, grooms and the camera—created to complement your features, outfit and the story of the occasion.</p>
         <div class="showcase-actions">
           <a class="av-btn av-btn--primary av-btn--lg" href="#makeup-services"><span class="av-btn__label">Explore Makeup Services</span></a>
-          <button class="av-btn av-btn--secondary av-btn--lg js-book" type="button" data-booking-trigger="popup"><span class="av-btn__label">Book a Consultation</span></button>
+          <button class="av-btn av-btn--secondary av-btn--lg js-book" type="button" data-booking-trigger="popup" data-book="Makeup"><span class="av-btn__label">Book a Consultation</span></button>
         </div>
       </div>
       <a class="showcase-scroll-cue" href="#makeup-introduction" aria-label="Scroll to makeup services introduction">
@@ -257,24 +257,30 @@
           <p>Choose the occasion below. The final look is personalised during consultation rather than selected from a fixed template.</p>
         </div>
 
+        <div class="showcase-prices reveal-up" id="makeup-prices">
+          <article class="showcase-price"><h3>Classic Makeup</h3><p class="showcase-price__amount" data-service-id="96">₹ 1,500</p></article>
+          <article class="showcase-price"><h3>Light Makeover</h3><p class="showcase-price__amount" data-service-id="97">₹ 1,800</p></article>
+          <p class="showcase-prices__note">Prices include taxes. For bridal makeup, see our <a href="/bridal.html#bridal-prices">bridal prices</a>.</p>
+        </div>
+
         <article class="showcase-story reveal-up" id="engagement-makeup">
-          <div class="showcase-story__visual"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&amp;fit=crop&amp;w=1200&amp;q=86" width="1200" height="1000" loading="lazy" alt="Elegant engagement makeup with a polished luminous finish"></div>
-          <div class="showcase-story__content"><span class="showcase-story__number">01</span><p class="showcase-kicker">Engagement Makeup</p><h3>Your first signature celebration look.</h3><p>Engagement makeup sits between effortless occasion beauty and full bridal intensity. We shape the look around the ceremony, photography, outfit and whether you prefer soft romance, modern definition or a more glamorous finish.</p><ul><li>Personalised skin preparation and complexion finish</li><li>Eye detailing suited to the outfit and event lighting</li><li>Lashes and long-wear finishing where appropriate</li><li>Coordination with hairstyle and draping requirements</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup">Discuss your engagement look <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+          <div class="showcase-story__visual"><img src="/assets/images/bridal/bridal_image_landscape003.webp" width="673" height="519" loading="lazy" alt="Client with elegant engagement makeup and traditional jewellery, with an Aarvella makeup artist behind"></div>
+          <div class="showcase-story__content"><span class="showcase-story__number">01</span><p class="showcase-kicker">Engagement Makeup</p><h3>Your first signature celebration look.</h3><p>Engagement makeup sits between effortless occasion beauty and full bridal intensity. We shape the look around the ceremony, photography, outfit and whether you prefer soft romance, modern definition or a more glamorous finish.</p><ul><li>Personalised skin preparation and complexion finish</li><li>Eye detailing suited to the outfit and event lighting</li><li>Lashes and long-wear finishing where appropriate</li><li>Coordination with hairstyle and draping requirements</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup" data-book="Makeup">Discuss your engagement look <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
         </article>
 
         <article class="showcase-story showcase-story--reverse reveal-up" id="occasion-makeup">
           <div class="showcase-story__visual"><img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?auto=format&amp;fit=crop&amp;w=1200&amp;q=86" width="1200" height="1000" loading="lazy" alt="Refined special occasion makeup for wedding family and friends"></div>
-          <div class="showcase-story__content"><span class="showcase-story__number">02</span><p class="showcase-kicker">Family &amp; Friends Occasions</p><h3>Polished enough for photographs. Comfortable enough for the celebration.</h3><p>For mothers, sisters, bridesmaids, friends and guests, the look should complement the occasion without competing with it. We create refined makeup that photographs beautifully and remains comfortable through a long event.</p><ul><li>Soft glam, classic or defined occasion looks</li><li>Age-aware makeup for mature skin</li><li>Looks coordinated for groups and family members</li><li>Suitable for weddings, receptions, cocktails and celebrations</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup">Plan occasion makeup <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+          <div class="showcase-story__content"><span class="showcase-story__number">02</span><p class="showcase-kicker">Family &amp; Friends Occasions</p><h3>Polished enough for photographs. Comfortable enough for the celebration.</h3><p>For mothers, sisters, bridesmaids, friends and guests, the look should complement the occasion without competing with it. We create refined makeup that photographs beautifully and remains comfortable through a long event.</p><ul><li>Soft glam, classic or defined occasion looks</li><li>Age-aware makeup for mature skin</li><li>Looks coordinated for groups and family members</li><li>Suitable for weddings, receptions, cocktails and celebrations</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup" data-book="Makeup">Plan occasion makeup <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
         </article>
 
         <article class="showcase-story reveal-up" id="groom-makeup">
           <div class="showcase-story__visual"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=1200&amp;q=86" width="1200" height="1000" loading="lazy" alt="Natural camera-ready groom makeup and grooming"></div>
-          <div class="showcase-story__content"><span class="showcase-story__number">03</span><p class="showcase-kicker">Groom Makeup</p><h3>Fresh, composed and unmistakably natural.</h3><p>Groom makeup is subtle correction, not visible coverage. The focus is even-looking skin, controlled shine, a rested appearance and grooming that holds up under high-resolution photography and long ceremonies.</p><ul><li>Skin preparation and natural complexion correction</li><li>Under-eye, redness, blemish and beard-shadow balancing</li><li>Shine control for camera and stage lighting</li><li>Hair and beard finish coordination</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup">Book groom consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+          <div class="showcase-story__content"><span class="showcase-story__number">03</span><p class="showcase-kicker">Groom Makeup</p><h3>Fresh, composed and unmistakably natural.</h3><p>Groom makeup is subtle correction, not visible coverage. The focus is even-looking skin, controlled shine, a rested appearance and grooming that holds up under high-resolution photography and long ceremonies.</p><ul><li>Skin preparation and natural complexion correction</li><li>Under-eye, redness, blemish and beard-shadow balancing</li><li>Shine control for camera and stage lighting</li><li>Hair and beard finish coordination</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup" data-book="Makeup">Book groom consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
         </article>
 
         <article class="showcase-story showcase-story--reverse reveal-up" id="portfolio-makeup">
           <div class="showcase-story__visual"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=1200&amp;q=86" width="1200" height="1000" loading="lazy" alt="Creative portfolio makeup for professional photography and content shoots"></div>
-          <div class="showcase-story__content"><span class="showcase-story__number">04</span><p class="showcase-kicker">Portfolio Makeup</p><h3>Designed for the lens and the story behind it.</h3><p>Portfolio makeup is planned with the photographer, concept, wardrobe and lighting in mind. It may be natural and commercially polished, fashion-led, editorial or built around a distinctive visual identity.</p><ul><li>Model and actor portfolio looks</li><li>Personal branding and professional headshots</li><li>Editorial, fashion and beauty concepts</li><li>Social content, campaigns and creative shoots</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup">Discuss a portfolio shoot <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+          <div class="showcase-story__content"><span class="showcase-story__number">04</span><p class="showcase-kicker">Portfolio Makeup</p><h3>Designed for the lens and the story behind it.</h3><p>Portfolio makeup is planned with the photographer, concept, wardrobe and lighting in mind. It may be natural and commercially polished, fashion-led, editorial or built around a distinctive visual identity.</p><ul><li>Model and actor portfolio looks</li><li>Personal branding and professional headshots</li><li>Editorial, fashion and beauty concepts</li><li>Social content, campaigns and creative shoots</li></ul><button class="showcase-text-button js-book" type="button" data-booking-trigger="popup" data-book="Makeup">Discuss a portfolio shoot <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
         </article>
       </div>
     </section>
@@ -301,7 +307,7 @@
     <section class="showcase-section showcase-banner showcase-banner--makeup" aria-label="Makeup consultation call to action">
       <div class="showcase-shell showcase-banner__inner reveal-up">
         <div><p class="showcase-kicker">Your references are a conversation starter</p><h2>Bring the outfit.<br>Bring the mood.</h2></div>
-        <div><p>Share your event details and inspiration. Our artist will translate them into a look that suits your features rather than copying another face.</p><button class="av-btn av-btn--primary av-btn--lg js-book" type="button" data-booking-trigger="popup"><span class="av-btn__label">Book Makeup Consultation</span></button></div>
+        <div><p>Share your event details and inspiration. Our artist will translate them into a look that suits your features rather than copying another face.</p><button class="av-btn av-btn--primary av-btn--lg js-book" type="button" data-booking-trigger="popup" data-book="Makeup"><span class="av-btn__label">Book Makeup Consultation</span></button></div>
       </div>
     </section>
 
@@ -324,7 +330,7 @@
       <p class="showcase-kicker">Become the version they can’t ignore.</p>
       <h2>Let the occasion feel like you.</h2>
       <p>Tell us what you are celebrating and how you want to look. We will help shape the right makeup experience.</p>
-      <button class="av-btn av-btn--primary av-btn--lg js-book" type="button" data-booking-trigger="popup"><span class="av-btn__label">Book Makeup Appointment</span></button>
+      <button class="av-btn av-btn--primary av-btn--lg js-book" type="button" data-booking-trigger="popup" data-book="Makeup"><span class="av-btn__label">Book Makeup Appointment</span></button>
     </div>
   </section>
 
@@ -342,7 +348,8 @@
   <script src="/assets/js/service-showcase.js?v=20260703-1" defer></script>
   <script src="/assets/js/ai-chat-loader.js?v=20261220-1" defer></script>
   <script src="/assets/js/site-config.js?v=20260730-1"></script>
-  <script src="/assets/js/booking.js?v=20261017-1" defer></script>
+  <script src="/assets/js/booking.js?v=20261220-1" defer></script>
+  <script src="/assets/js/service-prices.js?v=20261017-1" defer></script>
   <script src="/assets/js/includes.js?v=20260703-1" defer></script>
   <script src="/assets/js/newsletter.js?v=20260618-1" defer></script>
 </body>

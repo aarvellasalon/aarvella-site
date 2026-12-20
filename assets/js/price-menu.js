@@ -10,8 +10,10 @@
 
    Markup contract:
      section[data-category-id]   one CRM category
+     .price-menu-column          optional; stacks groups in one column
      [data-name-suffix]          a group inside a category; takes the
-                                 services whose CRM name ends with it
+     [data-name-prefix]          services whose CRM name ends (suffix)
+                                 or starts (prefix) with it
      li[data-service-id]         one CRM service; a trailing "+" on its
                                  price ("from" price) is kept
 ========================================================== */
@@ -105,20 +107,36 @@
 		return section;
 	}
 
+	/* The name without the word its group heading already says, or null
+	   when the service does not belong to the group. */
+	function shortName(group, name) {
+		const { nameSuffix, namePrefix } = group.dataset;
+
+		if (nameSuffix && name.endsWith(` ${nameSuffix}`)) {
+			return name.slice(0, -(nameSuffix.length + 1));
+		}
+
+		if (namePrefix && name.startsWith(`${namePrefix} `)) {
+			return name.slice(namePrefix.length + 1);
+		}
+
+		return null;
+	}
+
 	function findGroup(section, name) {
 		const groups = [...section.querySelectorAll(".price-menu-group")];
-		const matching = groups.find((group) => group.dataset.nameSuffix && name.endsWith(` ${group.dataset.nameSuffix}`));
+		const matching = groups.find((group) => shortName(group, name) !== null);
 
 		if (matching) {
 			return matching;
 		}
 
-		let plain = groups.find((group) => !group.dataset.nameSuffix);
+		let plain = groups.find((group) => !group.dataset.nameSuffix && !group.dataset.namePrefix);
 
 		if (!plain) {
 			plain = create("div", "price-menu-group");
 			plain.append(create("h3", "", "More services"), create("ul", "price-menu-list"));
-			section.querySelector(".price-menu-groups").append(plain);
+			(section.querySelector(".price-menu-column") || section.querySelector(".price-menu-groups")).append(plain);
 		}
 
 		return plain;
@@ -138,7 +156,6 @@
 			const section = grid.querySelector(`[data-category-id="${Number(service.category.id)}"]`) || addSection(service.category);
 			const group = findGroup(section, name);
 			const list = group.querySelector(".price-menu-list");
-			const suffix = group.dataset.nameSuffix;
 			let row = grid.querySelector(`li[data-service-id="${Number(service.id)}"]`);
 
 			if (!row) {
@@ -153,7 +170,7 @@
 
 			const isStartingPrice = row.lastElementChild.textContent.trim().endsWith("+");
 
-			row.firstElementChild.textContent = suffix ? name.slice(0, -(suffix.length + 1)) : name;
+			row.firstElementChild.textContent = shortName(group, name) ?? name;
 			row.lastElementChild.textContent = formatPrice(price, isStartingPrice);
 			seen.add(String(service.id));
 		});

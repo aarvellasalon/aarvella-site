@@ -651,6 +651,13 @@
 	function applyPreselect(catalogue, term) {
 		const needle = term.toLowerCase();
 
+		/* An exact category name wins: "Makeup" must not pick the "Bridal Makeup" service. */
+		const namedCategory = catalogue.categories.find((category) => category.name.toLowerCase() === needle);
+		if (namedCategory) {
+			state.category = namedCategory;
+			return;
+		}
+
 		const matchedService = catalogue.services.find((service) =>
 			(service.display_name || service.name).toLowerCase().includes(needle)
 		);

@@ -1075,6 +1075,58 @@ body.service-showcase-page main {
 }
 
 /* Large desktop */
+.showcase-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 860px;
+  margin: 0 auto clamp(44px, 6vw, 84px);
+}
+
+.showcase-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--showcase-line);
+  border-radius: var(--showcase-radius-lg);
+  background: var(--showcase-charcoal);
+}
+
+.showcase-price h3 {
+  margin: 0;
+  color: var(--showcase-ivory);
+  font-size: 1.2rem;
+}
+
+.showcase-price__amount {
+  margin: 0;
+  color: var(--showcase-gold-light);
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.showcase-prices__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--showcase-muted);
+  text-align: center;
+}
+
+.showcase-prices__note a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .showcase-prices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (min-width: 1600px) {
   .showcase-shell {
     width: min(calc(100% - 180px), 1520px);

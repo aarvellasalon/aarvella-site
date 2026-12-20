@@ -1332,10 +1332,6 @@ section {
 			gap: clamp(18px, 2vw, 28px);
 		}
 
-		.beauty-focus-grid--two {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
 		.beauty-focus-card {
 			position: relative;
 			isolation: isolate;
@@ -1431,6 +1427,11 @@ section {
 			max-width: 1180px;
 			margin: clamp(34px, 5vw, 54px) auto 0;
 			align-items: start;
+		}
+
+		.beauty-price-column {
+			display: grid;
+			gap: clamp(22px, 3vw, 34px);
 		}
 
 		.beauty-price-card {
